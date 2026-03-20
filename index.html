@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Mastery Syllabus – Young Innovator Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a14;
+    --bg2: #111125;
+    --bg3: #181830;
+    --card: #1a1a35;
+    --border: rgba(120,110,255,0.18);
+    --accent1: #7c6fff;
+    --accent2: #ff6fd8;
+    --accent3: #6fffc4;
+    --accent4: #ffb347;
+    --text: #e8e6ff;
+    --muted: #8883b8;
+    --white: #f5f4ff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px 60px;
+    text-align: center;
+    background: linear-gradient(135deg, #0d0d22 0%, #16103a 50%, #0d1a30 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(124,111,255,0.18) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(124,111,255,0.15);
+    border: 1px solid rgba(124,111,255,0.4);
+    color: var(--accent1);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #c5bfff 0%, #7c6fff 40%, #ff6fd8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 18px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 32px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align:center; }
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto;
+  }
+  .nav a {
+    display: inline-block;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav a:hover { color: var(--white); border-color: var(--accent1); }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── SECTION HEADERS ── */
+  .section { padding: 60px 0 40px; }
+  .section-head {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .section-title { font-family:'Syne',sans-serif; font-size: 26px; font-weight: 700; color: var(--white); }
+  .section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ── PHASE CARDS ── */
+  .phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .phase-card:hover { border-color: rgba(124,111,255,0.45); transform: translateY(-3px); }
+  .phase-header {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .phase-num {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .phase-info h3 { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; color: var(--white); margin-bottom:4px; }
+  .phase-info p { font-size: 12px; color: var(--muted); }
+  .phase-body { padding: 20px 24px; }
+  .phase-topics { list-style:none; }
+  .phase-topics li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13.5px;
+    color: #cccaee;
+  }
+  .phase-topics li:last-child { border-bottom: none; }
+  .phase-topics li::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--dot-color, var(--accent1));
+    flex-shrink: 0;
+  }
+  .phase-tag {
+    margin-left: auto; font-size: 10px; font-weight: 600;
+    padding: 3px 9px; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  /* color themes per phase */
+  .p1 .phase-num { background: rgba(124,111,255,0.2); color: var(--accent1); }
+  .p1 { --dot-color: var(--accent1); }
+  .p1 .phase-tag { background: rgba(124,111,255,0.15); color: var(--accent1); }
+
+  .p2 .phase-num { background: rgba(255,111,216,0.2); color: var(--accent2); }
+  .p2 { --dot-color: var(--accent2); }
+  .p2 .phase-tag { background: rgba(255,111,216,0.15); color: var(--accent2); }
+
+  .p3 .phase-num { background: rgba(111,255,196,0.15); color: var(--accent3); }
+  .p3 { --dot-color: var(--accent3); }
+  .p3 .phase-tag { background: rgba(111,255,196,0.12); color: var(--accent3); }
+
+  .p4 .phase-num { background: rgba(255,179,71,0.2); color: var(--accent4); }
+  .p4 { --dot-color: var(--accent4); }
+  .p4 .phase-tag { background: rgba(255,179,71,0.15); color: var(--accent4); }
+
+  .p5 .phase-num { background: rgba(255,80,80,0.2); color: #ff7070; }
+  .p5 { --dot-color: #ff7070; }
+  .p5 .phase-tag { background: rgba(255,80,80,0.12); color: #ff7070; }
+
+  /* ── PROJECTS GRID ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+  }
+  .proj-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  .proj-card:hover { border-color: rgba(124,111,255,0.4); transform: translateY(-2px); }
+  .proj-top { display:flex; align-items:center; gap:10px; margin-bottom: 10px; }
+  .proj-icon { font-size: 20px; width:36px; height:36px; border-radius:10px; background: rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:center; }
+  .proj-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color: var(--white); }
+  .proj-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .proj-footer { display:flex; align-items:center; gap:8px; flex-wrap: wrap; }
+  .proj-level {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+    padding: 3px 10px; border-radius: 100px; text-transform: uppercase;
+  }
+  .lvl-b { background: rgba(111,255,196,0.12); color: var(--accent3); }
+  .lvl-i { background: rgba(124,111,255,0.15); color: var(--accent1); }
+  .lvl-a { background: rgba(255,111,216,0.15); color: var(--accent2); }
+  .proj-tool { font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 6px; }
+
+  /* ── PROMPT ENGINEERING ── */
+  .prompt-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap:18px; }
+  .prompt-card {
+    background: var(--bg3);
+    border: 1px solid rgba(255,179,71,0.2);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .prompt-card h4 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color: var(--white); margin-bottom:8px; }
+  .prompt-card p { font-size:13px; color: var(--muted); margin-bottom: 12px; }
+  .prompt-example {
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid var(--accent4);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #d4c88a;
+    font-family: monospace;
+    line-height: 1.5;
+  }
+
+  /* ── TOOLS TABLE ── */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; }
+  .tool-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: border-color .2s;
+  }
+  .tool-card:hover { border-color: rgba(111,255,196,0.35); }
+  .tool-icon { font-size: 22px; flex-shrink:0; }
+  .tool-name { font-weight: 600; font-size:13.5px; color: var(--white); margin-bottom: 3px; }
+  .tool-desc { font-size: 11.5px; color: var(--muted); }
+  .tool-cat { font-size: 10px; font-weight: 600; letter-spacing:0.5px; text-transform:uppercase; color: var(--accent3); margin-top: 6px; }
+
+  /* ── TIMELINE ── */
+  .timeline { position:relative; padding-left: 32px; }
+  .timeline::before {
+    content:''; position:absolute;
+    left: 7px; top:12px; bottom:12px;
+    width: 2px; background: linear-gradient(to bottom, var(--accent1), var(--accent2), var(--accent3));
+    border-radius: 2px; opacity: 0.4;
+  }
+  .tl-item { position:relative; margin-bottom: 28px; }
+  .tl-dot {
+    position:absolute; left: -28px; top: 4px;
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--accent1);
+    background: var(--bg);
+    display: flex; align-items:center; justify-content:center;
+  }
+  .tl-dot::after { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent1); }
+  .tl-period { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color: var(--accent1); margin-bottom:4px; }
+  .tl-title { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--white); margin-bottom:4px; }
+  .tl-desc { font-size:13px; color: var(--muted); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 20px 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align:center;
+    padding: 40px;
+    color: var(--muted);
+    font-size:13px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  footer span { color: var(--accent1); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(124,111,255,0.1);
+    border: 1px solid rgba(124,111,255,0.3);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    font-size: 14px;
+    color: #bbb8ef;
+  }
+  .callout strong { color: var(--accent1); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .container { padding: 0 20px; }
+    .hero { padding: 50px 20px 40px; }
+    .nav { padding: 0 20px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 Young AI Innovator Program</div>
+  <h1>AI Mastery<br>Syllabus</h1>
+  <p>A complete roadmap for a 13-year-old to deeply understand AI — from patterns and logic to building real projects and mastering prompt engineering.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5</div><div class="label">Learning Phases</div></div>
+    <div class="hero-stat"><div class="num">100+</div><div class="label">Projects</div></div>
+    <div class="hero-stat"><div class="num">50+</div><div class="label">AI Tools</div></div>
+    <div class="hero-stat"><div class="num">12</div><div class="label">Months</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#roadmap">🗺 Roadmap</a>
+  <a href="#phases">📚 Phases</a>
+  <a href="#prompts">✍️ Prompt Engineering</a>
+  <a href="#projects">🛠 Projects</a>
+  <a href="#tools">🧰 AI Tools</a>
+  <a href="#timeline">📅 Timeline</a>
+</nav>
+
+<div class="container">
+
+  <!-- ── ROADMAP ── -->
+  <section class="section" id="roadmap">
+    <div class="section-head">
+      <div class="section-icon" style="background:rgba(124,111,255,0.15);">🗺️</div>
+      <div>
+        <div class="section-title">Learning Roadmap Overview</div>
+        <div class="section-sub">Five phases from zero to building real AI systems</div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Philosophy:</strong> This syllabus is not just about <em>using</em> AI — it's about understanding the <em>patterns</em> behind it. You'll learn WHY things work, not just how to click buttons. Every concept is taught through hands-on projects.
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(5,1fr); gap:12px; text-align:center;">
+      <div style="background:rgba(124,111,255,0.12); border:1px solid rgba(124,111,255,0.3); border-radius:14px; padding:16px 10px;">
+        <div style="font-size:24px; margin-bottom:8px;">🧠</div>
+        <div style="font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:#c0baff;">Phase 1</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Foundations & Patterns</div>
+      </div>
+      <div style="background:rgba(255,111,216,0.1); border:1px solid rgba(255,111,216,0.3); border-radius:14px; padding:16px 10px;">
+        <div style="font-size:24px; margin-bottom:8px;">🤖</div>
+        <div style="font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:#ffaaee;">Phase 2</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Machine Learning Core</div>
+      </div>
+      <div style="background:rgba(111,255,196,0.08); border:1px solid rgba(111,255,196,0.25); border-radius:14px; padding:16px 10px;">
+        <div style="font-size:24px; margin-bottom:8px;">✍️</div>
+        <div style="font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:var(--accent3);">Phase 3</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Prompt Engineering</div>
+      </div>
+      <div style="background:rgba(255,179,71,0.1); border:1px solid rgba(255,179,71,0.3); border-radius:14px; padding:16px 10px;">
+        <div style="font-size:24px; margin-bottom:8px;">🛠️</div>
+        <div style="font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:var(--accent4);">Phase 4</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Building with AI Tools</div>
+      </div>
+      <div style="background:rgba(255,80,80,0.1); border:1px solid rgba(255,80,80,0.3); border-radius:14px; padding:16px 10px;">
+        <div style="font-size:24px; margin-bottom:8px;">🚀</div>
+        <div style="font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:#ff7070;">Phase 5</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Deep AI & Capstone</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── PHASES ── -->
+  <section class="section" id="phases">
+    <div class="section-head">
+      <div class="section-icon" style="background:rgba(124,111,255,0.15);">📚</div>
+      <div>
+        <div class="section-title">Detailed Learning Phases</div>
+        <div class="section-sub">Every topic you need to master — with the patterns behind each concept</div>
+      </div>
+    </div>
+
+    <div class="phases">
+
+      <!-- Phase 1 -->
+      <div class="phase-card p1">
+        <div class="phase-header">
+          <div class="phase-num">01</div>
+          <div class="phase-info">
+            <h3>🧠 Foundations & Patterns</h3>
+            <p>Months 1–2 · Build the mental model</p>
+          </div>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-topics">
+            <li>What is AI? History from 1950s to now <span class="phase-tag">Concept</span></li>
+            <li>How computers think: binary, logic, patterns</li>
+            <li>What is a "pattern" in AI? Real-life examples <span class="phase-tag">Core</span></li>
+            <li>Intro to Python: variables, loops, functions</li>
+            <li>Data: types, CSV files, collecting datasets</li>
+            <li>What is a model? Training vs. testing explained</li>
+            <li>Bias in AI — why AI can be unfair</li>
+            <li>Linear patterns & simple math behind AI <span class="phase-tag">Math</span></li>
+            <li>Intro to Google Colab & Jupyter notebooks</li>
+            <li>Your first ML model: predicting numbers</li>
+            <li>Statistics basics: mean, variance, distribution</li>
+            <li>How does a search engine work?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-card p2">
+        <div class="phase-header">
+          <div class="phase-num">02</div>
+          <div class="phase-info">
+            <h3>🤖 Machine Learning Core</h3>
+            <p>Months 3–4 · Understand the engine</p>
+          </div>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-topics">
+            <li>Supervised vs. Unsupervised learning <span class="phase-tag">Theory</span></li>
+            <li>Classification: spam detection, image labels</li>
+            <li>Regression: predicting prices, scores</li>
+            <li>Decision Trees: how AI makes decisions</li>
+            <li>Neural Networks: neurons, layers, weights <span class="phase-tag">Core</span></li>
+            <li>How backpropagation works (visually)</li>
+            <li>Overfitting & underfitting: the balance</li>
+            <li>Training data, validation data, test data</li>
+            <li>Scikit-learn: build 5+ ML models</li>
+            <li>Computer Vision basics: pixels as data <span class="phase-tag">Vision</span></li>
+            <li>Natural Language Processing (NLP) basics</li>
+            <li>Embeddings: how words become numbers</li>
+            <li>K-Means clustering: grouping data</li>
+            <li>Confusion matrix & accuracy metrics</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-card p3">
+        <div class="phase-header">
+          <div class="phase-num">03</div>
+          <div class="phase-info">
+            <h3>✍️ Prompt Engineering</h3>
+            <p>Month 5 · Master talking to AI</p>
+          </div>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-topics">
+            <li>What is a prompt? Anatomy of a prompt <span class="phase-tag">Core</span></li>
+            <li>Zero-shot, one-shot, few-shot prompting</li>
+            <li>Chain-of-thought (CoT) prompting</li>
+            <li>Role prompting: "Act as a..."</li>
+            <li>Tree of Thought & ReAct prompting <span class="phase-tag">Advanced</span></li>
+            <li>System prompts vs. user prompts</li>
+            <li>Prompt chaining across multiple steps</li>
+            <li>Temperature & randomness settings</li>
+            <li>Negative prompting (telling AI what NOT to do)</li>
+            <li>Structured output prompts (JSON, tables)</li>
+            <li>Prompt injection & safety awareness</li>
+            <li>Evaluating & refining prompt quality</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase-card p4">
+        <div class="phase-header">
+          <div class="phase-num">04</div>
+          <div class="phase-info">
+            <h3>🛠️ Building with AI Tools</h3>
+            <p>Months 6–9 · Create real things</p>
+          </div>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-topics">
+            <li>How LLMs work: transformers simplified <span class="phase-tag">Theory</span></li>
+            <li>Using OpenAI / Claude API in Python</li>
+            <li>Build a chatbot from scratch</li>
+            <li>Image generation: Midjourney, DALL·E, Stable Diffusion <span class="phase-tag">Tools</span></li>
+            <li>Audio AI: text-to-speech, voice cloning</li>
+            <li>Video AI: RunwayML, Sora concepts</li>
+            <li>Code AI: GitHub Copilot, Cursor, Claude</li>
+            <li>RAG: making AI remember your documents</li>
+            <li>AI Agents: giving AI tools to act <span class="phase-tag">Agent</span></li>
+            <li>No-code AI: Zapier, Make.com automations</li>
+            <li>Build a complete web app using AI tools</li>
+            <li>Fine-tuning a model on custom data</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 5a -->
+      <div class="phase-card p5">
+        <div class="phase-header">
+          <div class="phase-num">05</div>
+          <div class="phase-info">
+            <h3>🚀 Deep AI & Capstone</h3>
+            <p>Months 10–12 · Go pro</p>
+          </div>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-topics">
+            <li>Deep Learning: CNNs, RNNs, Transformers <span class="phase-tag">Deep</span></li>
+            <li>Attention mechanism explained deeply</li>
+            <li>Multimodal AI: text + image + audio</li>
+            <li>Reinforcement Learning: how AI learns from reward</li>
+            <li>AI Ethics: safety, alignment, responsibility <span class="phase-tag">Ethics</span></li>
+            <li>Generative AI patterns: GANs, VAEs, Diffusion</li>
+            <li>AI in science: medicine, climate, research</li>
+            <li>How to read AI research papers</li>
+            <li>Open-source AI: Hugging Face, LLaMA</li>
+            <li>Capstone project: build your AI startup idea</li>
+            <li>Portfolio: showcase 10 best projects</li>
+            <li>Future of AI: AGI, what comes next</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bonus -->
+      <div class="phase-card" style="border-color:rgba(111,255,196,0.2);">
+        <div class="phase-header">
+          <div class="phase-num" style="background:rgba(111,255,196,0.12); color:var(--accent3);">🎁</div>
+          <div class="phase-info">
+            <h3 style="color:var(--white);">Bonus: Math for AI</h3>
+            <p>Runs alongside all phases</p>
+          </div>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-topics" style="--dot-color:var(--accent3)">
+            <li>Basic algebra: equations & unknowns</li>
+            <li>Probability: chance & likelihood</li>
+            <li>Graphs, functions & curves</li>
+            <li>Matrices: the language of neural nets</li>
+            <li>Derivatives: what gradient descent really is</li>
+            <li>Statistics: averages, spread, correlation</li>
+            <li>Logic gates: AND, OR, NOT in AI</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── PROMPT ENGINEERING ── -->
+  <section class="section" id="prompts">
+    <div class="section-head">
+      <div class="section-icon" style="background:rgba(255,179,71,0.15);">✍️</div>
+      <div>
+        <div class="section-title">Prompt Engineering Deep Dive</div>
+        <div class="section-sub">Master the art and science of communicating with AI</div>
+      </div>
+    </div>
+    <div class="callout" style="border-color:rgba(255,179,71,0.35); background:rgba(255,179,71,0.08);">
+      <strong style="color:var(--accent4)">Prompt Engineering</strong> is one of the most valuable skills in the AI era. It's about understanding HOW AI thinks and designing your input to get the best output. A great prompt can turn a mediocre answer into a masterpiece.
+    </div>
+
+    <div class="prompt-grid">
+      <div class="prompt-card">
+        <h4>🎯 Zero-Shot Prompting</h4>
+        <p>Ask AI to do something with no examples. Works when the task is clear and common.</p>
+        <div class="prompt-example">"Translate 'hello world' into Japanese."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>📋 Few-Shot Prompting</h4>
+        <p>Give AI 2-5 examples so it learns the PATTERN you want it to follow.</p>
+        <div class="prompt-example">Input: cat → Output: 🐱<br>Input: dog → Output: 🐶<br>Input: fish → Output: ?</div>
+      </div>
+      <div class="prompt-card">
+        <h4>🔗 Chain-of-Thought (CoT)</h4>
+        <p>Tell AI to think step by step. Dramatically improves reasoning and math.</p>
+        <div class="prompt-example">"Solve this step by step. Show each step clearly: If a train travels 60km/h for 2.5 hours..."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>🎭 Role Prompting</h4>
+        <p>Give AI a persona to adopt. It activates specific knowledge and tone.</p>
+        <div class="prompt-example">"You are an expert marine biologist. Explain ocean ecosystems as if I'm 12 years old."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>🌳 Tree of Thought</h4>
+        <p>Ask AI to explore multiple solution paths before choosing the best one.</p>
+        <div class="prompt-example">"Generate 3 different approaches to solve this problem. Evaluate each, then pick the best."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>📐 Structured Output</h4>
+        <p>Tell AI exactly what format you want — JSON, table, bullet points, etc.</p>
+        <div class="prompt-example">"Return ONLY a JSON object with keys: name, age, skill_level. No other text."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>⛓️ Prompt Chaining</h4>
+        <p>Break big tasks into small prompts, feeding each output into the next prompt.</p>
+        <div class="prompt-example">Prompt 1: "List 5 blog topics about AI."<br>Prompt 2: "Write an outline for topic #3."<br>Prompt 3: "Write section 2 in full."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>🚫 Negative Prompting</h4>
+        <p>Tell AI what NOT to do, include, or focus on. Removes unwanted patterns.</p>
+        <div class="prompt-example">"Explain quantum physics. Do NOT use equations. Do NOT use jargon. Keep it under 100 words."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>🌡️ Temperature Control</h4>
+        <p>Temperature (0–1) controls randomness. Low = precise. High = creative.</p>
+        <div class="prompt-example">temperature: 0.1 → factual, consistent<br>temperature: 0.7 → balanced<br>temperature: 1.0 → wild, creative</div>
+      </div>
+      <div class="prompt-card">
+        <h4>🔍 Meta Prompting</h4>
+        <p>Ask AI to help you write a better prompt. AI improves its own instructions!</p>
+        <div class="prompt-example">"I want to ask you about climate change for a school report. Help me write the best possible prompt for that."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>📄 System Prompts</h4>
+        <p>Hidden instructions that set AI's personality, rules, and context for the whole conversation.</p>
+        <div class="prompt-example">System: "You are TechBot. Only answer questions about technology. Respond in bullet points always."</div>
+      </div>
+      <div class="prompt-card">
+        <h4>🤖 ReAct Prompting</h4>
+        <p>AI Reasons, then Acts, then Observes. Used to build AI agents that take real actions.</p>
+        <div class="prompt-example">Thought: I need to find the weather.<br>Action: search("weather Delhi today")<br>Observation: 32°C, sunny<br>Answer: It's 32°C in Delhi.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:30px;">
+      <div style="font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--white); margin-bottom:16px;">🎯 Prompt Engineering Projects</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:12px;">
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--muted);">Build a <strong style="color:var(--white)">Prompt Library</strong> — collect your 20 best prompts for school use</div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--muted);">Prompt A/B Test — same question, 5 different prompts, compare quality</div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--muted);">Build a <strong style="color:var(--white)">Custom Chatbot Persona</strong> using system prompts only</div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--muted);">Chain 5 prompts together to write a complete <strong style="color:var(--white)">short story with AI</strong></div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--muted);">Create an <strong style="color:var(--white)">AI Study Assistant</strong> using few-shot prompting for your subjects</div>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--muted);">Write a ReAct-style agent flow on paper for "plan my weekend"</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── PROJECTS ── -->
+  <section class="section" id="projects">
+    <div class="section-head">
+      <div class="section-icon" style="background:rgba(111,255,196,0.12);">🛠️</div>
+      <div>
+        <div class="section-title">100+ Projects</div>
+        <div class="section-sub">Beginner → Intermediate → Advanced — build something every week</div>
+      </div>
+    </div>
+
+    <div style="font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--accent3); margin-bottom:14px; letter-spacing:0.5px;">🟢 BEGINNER PROJECTS (Months 1–3)</div>
+    <div class="projects-grid">
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🔢</div><div class="proj-title">Number Pattern Finder</div></div><div class="proj-desc">Write Python code that finds patterns in a list of numbers and predicts the next one.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Python</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🎯</div><div class="proj-title">Rock Paper Scissors AI</div></div><div class="proj-desc">Build an AI that learns your patterns and beats you at rock paper scissors.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Python</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">📧</div><div class="proj-title">Spam Detector</div></div><div class="proj-desc">Train a simple classifier to detect spam emails using Naive Bayes.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Scikit-learn</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🌤️</div><div class="proj-title">Weather Predictor</div></div><div class="proj-desc">Use linear regression to predict tomorrow's temperature from historical data.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Pandas</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🎬</div><div class="proj-title">Movie Genre Guesser</div></div><div class="proj-desc">Build a model that guesses a movie's genre from its description alone.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">NLP</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">💸</div><div class="proj-title">Pocket Money Predictor</div></div><div class="proj-desc">Analyze your spending habits and predict next month's expenses with regression.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Python</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🌸</div><div class="proj-title">Flower Classifier</div></div><div class="proj-desc">Use the classic Iris dataset to classify flower species with Decision Trees.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Scikit-learn</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">😊</div><div class="proj-title">Emoji Mood Detector</div></div><div class="proj-desc">Analyze a sentence and output the most fitting emoji based on sentiment.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">NLTK</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🎵</div><div class="proj-title">Playlist Mood Sorter</div></div><div class="proj-desc">Cluster songs by "energy" and "mood" using K-Means on Spotify audio features.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">K-Means</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">📰</div><div class="proj-title">Fake News Detector</div></div><div class="proj-desc">Build a basic classifier to flag potentially misleading headlines.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">NLP</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🃏</div><div class="proj-title">Flashcard Generator</div></div><div class="proj-desc">Use AI to automatically make study flashcards from any text you paste in.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Claude API</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🐾</div><div class="proj-title">Pet Name Generator</div></div><div class="proj-desc">Use an LLM to generate creative, themed names for pets based on their personality.</div><div class="proj-footer"><span class="proj-level lvl-b">Beginner</span><span class="proj-tool">Prompting</span></div></div>
+    </div>
+
+    <div style="font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--accent1); margin:32px 0 14px; letter-spacing:0.5px;">🔵 INTERMEDIATE PROJECTS (Months 4–7)</div>
+    <div class="projects-grid">
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🤖</div><div class="proj-title">Personal Chatbot</div></div><div class="proj-desc">Build a chatbot with memory that knows facts about your school, friends, and interests.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">LLM API</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🖼️</div><div class="proj-title">Image Style Classifier</div></div><div class="proj-desc">Train a CNN to classify images as anime, photo, painting, or cartoon.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">TensorFlow</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">📖</div><div class="proj-title">Story Continuation AI</div></div><div class="proj-desc">Prompt-chain an AI to continue your stories with consistent characters and plot.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Prompt Chain</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🎨</div><div class="proj-title">AI Art Director</div></div><div class="proj-desc">Build a tool that takes your idea and auto-generates the best Midjourney/DALL·E prompt.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Midjourney</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🧪</div><div class="proj-title">Science Q&A Bot</div></div><div class="proj-desc">RAG-based bot that answers science questions from your textbook PDFs.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">RAG</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🎤</div><div class="proj-title">Debate Coach AI</div></div><div class="proj-desc">AI that gives you counter-arguments for any topic to sharpen your debate skills.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Claude API</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🧩</div><div class="proj-title">Code Explainer Bot</div></div><div class="proj-desc">Paste any Python code and get a plain-English explanation — great for learning.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">LLM</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🗣️</div><div class="proj-title">Voice Journal</div></div><div class="proj-desc">Record your voice, transcribe it with Whisper, and summarize your day automatically.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Whisper</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🌐</div><div class="proj-title">Website Summarizer</div></div><div class="proj-desc">Paste any URL, get a 5-bullet summary using AI web scraping + LLM summarization.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">BeautifulSoup</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">📊</div><div class="proj-title">Data Story Generator</div></div><div class="proj-desc">Feed a CSV dataset and AI writes a narrative article about the key trends.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Python + LLM</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🏋️</div><div class="proj-title">AI Fitness Planner</div></div><div class="proj-desc">Enter your goals and constraints; AI creates a personalized weekly workout plan.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Prompting</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🕹️</div><div class="proj-title">AI Dungeon-Style Game</div></div><div class="proj-desc">Text adventure game where an LLM acts as the game master, remembering your choices.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">LLM Memory</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">📸</div><div class="proj-title">Photo Caption Generator</div></div><div class="proj-desc">Upload an image, get a creative, funny, or factual caption using vision AI.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Vision API</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🔔</div><div class="proj-title">News Briefing Bot</div></div><div class="proj-desc">Daily AI email that summarizes top news in topics you care about.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">Zapier + LLM</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">💬</div><div class="proj-title">Multilingual Translator</div></div><div class="proj-desc">Build a WhatsApp-style translator that works in 10+ languages with cultural notes.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">LLM</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🔬</div><div class="proj-title">Biology Flashcard AI</div></div><div class="proj-desc">RAG-powered study bot trained on biology notes — answers questions with sources.</div><div class="proj-footer"><span class="proj-level lvl-i">Intermediate</span><span class="proj-tool">RAG</span></div></div>
+    </div>
+
+    <div style="font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--accent2); margin:32px 0 14px; letter-spacing:0.5px;">🟣 ADVANCED PROJECTS (Months 8–12)</div>
+    <div class="projects-grid">
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🧠</div><div class="proj-title">Custom AI Tutor</div></div><div class="proj-desc">Full-stack AI tutor that knows your syllabus, tracks your progress, and adapts difficulty.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">RAG + Memory</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🎥</div><div class="proj-title">Auto YouTube Shorts</div></div><div class="proj-desc">AI pipeline: topic → script → voiceover → video clips → edit. Fully automated.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">RunwayML</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🩺</div><div class="proj-title">Symptom Checker AI</div></div><div class="proj-desc">Describe symptoms in plain English, get possible causes (always with "see a doctor" note).</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">Fine-tuning</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🤝</div><div class="proj-title">Multi-Agent Debate</div></div><div class="proj-desc">Two AI agents debate a topic from opposing sides, with a judge AI scoring each argument.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">AI Agents</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🛒</div><div class="proj-title">AI Shopping Assistant</div></div><div class="proj-desc">Agent that searches products online, compares prices, and recommends the best option.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">AI Agent + Web</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🌍</div><div class="proj-title">Climate Data AI</div></div><div class="proj-desc">Analyze 10 years of climate data, find patterns, and generate a report with predictions.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">Data Science</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🎮</div><div class="proj-title">RL Game Agent</div></div><div class="proj-desc">Train an AI agent using reinforcement learning to beat a simple game like Flappy Bird.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">Gym + RL</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🏛️</div><div class="proj-title">Virtual Museum Guide</div></div><div class="proj-desc">Upload images of artifacts, AI answers visitor questions about each one in any language.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">Multimodal</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">📱</div><div class="proj-title">AI Mobile App</div></div><div class="proj-desc">Build a complete mobile app using no-code tools + AI APIs: your own AI in app stores.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">Bubble + API</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🔐</div><div class="proj-title">AI Safety Tester</div></div><div class="proj-desc">Build a tool that tests LLMs for bias, hallucination, and safety using automated red-teaming.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">AI Eval</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">📝</div><div class="proj-title">Research Paper Finder</div></div><div class="proj-desc">Agent that searches arXiv for papers, summarizes them, and compares findings.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">AI Agent</span></div></div>
+      <div class="proj-card"><div class="proj-top"><div class="proj-icon">🌱</div><div class="proj-title">AI for Good Project</div></div><div class="proj-desc">Your capstone: solve a real local problem using AI. Document it and present it publicly.</div><div class="proj-footer"><span class="proj-level lvl-a">Advanced</span><span class="proj-tool">Any + All</span></div></div>
+    </div>
+
+    <!-- More project categories -->
+    <div style="margin-top:36px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px;">
+      <div style="background:var(--bg3); border:1px solid var(--border); border-radius:16px; padding:20px;">
+        <div style="font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--white); margin-bottom:12px;">🎨 Creative AI Projects (20+)</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:2;">
+          AI-generated comic strip · AI album artwork · Poetry generator · AI coloring book · Logo designer AI · Style transfer art · AI music lyrics · Dream journal visualizer · AI meme creator · AI illustrated stories · Brand identity generator · Wallpaper maker · AI tattoo designer · Book cover generator · AI poster designer · Animated GIF creator · AI greeting cards · Pattern generator · AI fashion lookbook · Music mood board
+        </div>
+      </div>
+      <div style="background:var(--bg3); border:1px solid var(--border); border-radius:16px; padding:20px;">
+        <div style="font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--white); margin-bottom:12px;">📊 Data & Analysis Projects (20+)</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:2;">
+          Cricket stats predictor · Social media trend analyzer · Stock pattern finder · IPL win probability · Wikipedia topic explorer · School grade predictor · Restaurant review classifier · Air quality forecaster · Traffic pattern analysis · Election sentiment tracker · YouTube views predictor · Book recommendation engine · Language similarity mapper · Population growth model · Crop yield predictor · Crime hotspot mapper · Health risk scorer · Pollution trend finder · Sports injury predictor · Music trend analyzer
+        </div>
+      </div>
+      <div style="background:var(--bg3); border:1px solid var(--border); border-radius:16px; padding:20px;">
+        <div style="font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--white); margin-bottom:12px;">🤖 Chatbot & Assistant Projects (20+)</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:2;">
+          Homework helper bot · Recipe suggester · Career advice bot · Riddle master AI · Language learning buddy · History quiz bot · Science experiment guide · Interview prep AI · Mental wellness chatbot · Joke generator · Budget planner bot · Trip planner AI · Book recommendation bot · Code debugger assistant · Essay reviewer · Vocabulary builder bot · Math tutor · Current events quiz · Movie picker · Trivia challenge bot
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TOOLS ── -->
+  <section class="section" id="tools">
+    <div class="section-head">
+      <div class="section-icon" style="background:rgba(111,255,196,0.12);">🧰</div>
+      <div>
+        <div class="section-title">50+ AI Tools to Master</div>
+        <div class="section-sub">Every major AI tool category — understand what each one does and when to use it</div>
+      </div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-icon">🤖</div><div><div class="tool-name">Claude (Anthropic)</div><div class="tool-desc">Advanced reasoning, long context, coding help, and research.</div><div class="tool-cat">LLM · Reasoning</div></div></div>
+      <div class="tool-card"><div class="tool-icon">💬</div><div><div class="tool-name">ChatGPT (OpenAI)</div><div class="tool-desc">Conversational AI, DALL·E image gen, code interpreter.</div><div class="tool-cat">LLM · Multimodal</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🔮</div><div><div class="tool-name">Gemini (Google)</div><div class="tool-desc">Google's AI with deep Search and Docs integration.</div><div class="tool-cat">LLM · Search</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🎨</div><div><div class="tool-name">Midjourney</div><div class="tool-desc">Stunning AI art generation via Discord prompts.</div><div class="tool-cat">Image Gen</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🖌️</div><div><div class="tool-name">DALL·E 3</div><div class="tool-desc">OpenAI's image generator, excellent at text-in-images.</div><div class="tool-cat">Image Gen</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🌟</div><div><div class="tool-name">Stable Diffusion</div><div class="tool-desc">Open-source image AI you can run on your own computer.</div><div class="tool-cat">Image Gen · Open Source</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🎵</div><div><div class="tool-name">Suno AI</div><div class="tool-desc">Generate full songs with vocals from a text description.</div><div class="tool-cat">Music Gen</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🎹</div><div><div class="tool-name">Udio</div><div class="tool-desc">Another powerful AI music generation platform.</div><div class="tool-cat">Music Gen</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🎙️</div><div><div class="tool-name">ElevenLabs</div><div class="tool-desc">Ultra-realistic text-to-speech and voice cloning.</div><div class="tool-cat">Audio · Voice</div></div></div>
+      <div class="tool-card"><div class="tool-icon">👂</div><div><div class="tool-name">Whisper (OpenAI)</div><div class="tool-desc">Best-in-class speech-to-text transcription model.</div><div class="tool-cat">Audio · Transcription</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🎬</div><div><div class="tool-name">RunwayML Gen-3</div><div class="tool-desc">Generate and edit video clips with text prompts.</div><div class="tool-cat">Video Gen</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🎞️</div><div><div class="tool-name">Kling AI</div><div class="tool-desc">High-quality video generation with motion control.</div><div class="tool-cat">Video Gen</div></div></div>
+      <div class="tool-card"><div class="tool-icon">💻</div><div><div class="tool-name">GitHub Copilot</div><div class="tool-desc">AI pair programmer that writes code as you type.</div><div class="tool-cat">Code AI</div></div></div>
+      <div class="tool-card"><div class="tool-icon">⚡</div><div><div class="tool-name">Cursor IDE</div><div class="tool-desc">AI-first code editor that rewrites entire files on request.</div><div class="tool-cat">Code AI</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🔗</div><div><div class="tool-name">Zapier AI</div><div class="tool-desc">No-code automation connecting 6000+ apps using AI.</div><div class="tool-cat">Automation</div></div></div>
+      <div class="tool-card"><div class="tool-icon">⚙️</div><div><div class="tool-name">Make.com</div><div class="tool-desc">Visual workflow builder for complex AI automations.</div><div class="tool-cat">Automation</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🤗</div><div><div class="tool-name">Hugging Face</div><div class="tool-desc">Hub for 300,000+ open-source AI models and datasets.</div><div class="tool-cat">Open Source Hub</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🔥</div><div><div class="tool-name">PyTorch</div><div class="tool-desc">The most popular framework for building deep learning models.</div><div class="tool-cat">ML Framework</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🌊</div><div><div class="tool-name">TensorFlow</div><div class="tool-desc">Google's ML platform, great for deployment.</div><div class="tool-cat">ML Framework</div></div></div>
+      <div class="tool-card"><div class="tool-icon">📓</div><div><div class="tool-name">Google Colab</div><div class="tool-desc">Free cloud notebooks with GPU for ML experiments.</div><div class="tool-cat">Environment</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🔍</div><div><div class="tool-name">Perplexity AI</div><div class="tool-desc">AI search engine that cites sources in real time.</div><div class="tool-cat">AI Search</div></div></div>
+      <div class="tool-card"><div class="tool-icon">📄</div><div><div class="tool-name">NotebookLM</div><div class="tool-desc">Upload docs and talk to them — Google's AI research tool.</div><div class="tool-cat">Research AI</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🎭</div><div><div class="tool-name">Character.AI</div><div class="tool-desc">Chat with AI personas of historical figures or fictional characters.</div><div class="tool-cat">Creative AI</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🌐</div><div><div class="tool-name">v0 by Vercel</div><div class="tool-desc">Generate working React UI components from text prompts.</div><div class="tool-cat">UI Gen</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🏗️</div><div><div class="tool-name">Bolt.new</div><div class="tool-desc">Build full-stack web apps from a single prompt in the browser.</div><div class="tool-cat">App Builder</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🦙</div><div><div class="tool-name">Ollama</div><div class="tool-desc">Run powerful open-source LLMs (Llama, Mistral) locally.</div><div class="tool-cat">Local LLM</div></div></div>
+      <div class="tool-card"><div class="tool-icon">📐</div><div><div class="tool-name">Scikit-learn</div><div class="tool-desc">The go-to Python library for classic ML algorithms.</div><div class="tool-cat">ML Library</div></div></div>
+      <div class="tool-card"><div class="tool-icon">🐼</div><div><div class="tool-name">Pandas + NumPy</div><div class="tool-desc">Essential Python tools for loading, cleaning, and analyzing data.</div><div class="tool-cat">Data Tools</div></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TIMELINE ── -->
+  <section class="section" id="timeline">
+    <div class="section-head">
+      <div class="section-icon" style="background:rgba(255,111,216,0.12);">📅</div>
+      <div>
+        <div class="section-title">12-Month Learning Timeline</div>
+        <div class="section-sub">Month-by-month progress map — one project per week minimum</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Month 1–2</div>
+        <div class="tl-title">🧠 Foundations & Python Basics</div>
+        <div class="tl-desc">Learn what AI is, set up Python + Colab, understand patterns in data, complete 8 beginner projects. Key milestone: predict your first number with code.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent2)"></div>
+        <div class="tl-period" style="color:var(--accent2)">Month 3–4</div>
+        <div class="tl-title">🤖 Machine Learning Deep Dive</div>
+        <div class="tl-desc">Build classifiers, regressors, and clustering models. Train on real datasets. Complete 10 ML projects. Key milestone: build a working image classifier.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent3)"></div>
+        <div class="tl-period" style="color:var(--accent3)">Month 5</div>
+        <div class="tl-title">✍️ Prompt Engineering Mastery</div>
+        <div class="tl-desc">Master all 12 prompting techniques. Build your personal prompt library. Create a custom chatbot persona. Key milestone: design a full prompt chain for a school project.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent4)"></div>
+        <div class="tl-period" style="color:var(--accent4)">Month 6–7</div>
+        <div class="tl-title">🛠️ Building with AI APIs</div>
+        <div class="tl-desc">Use Claude, OpenAI APIs, and image gen tools. Build chatbots, document Q&A, voice tools. Complete 15 intermediate projects. Key milestone: ship a real web app.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:#ff7070"></div>
+        <div class="tl-period" style="color:#ff7070">Month 8–9</div>
+        <div class="tl-title">🤝 AI Agents & Automation</div>
+        <div class="tl-desc">Build multi-step AI agents, use Zapier/Make automations, explore RAG and memory. Key milestone: build an agent that does a task completely on its own.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:#c5bfff"></div>
+        <div class="tl-period" style="color:#c5bfff">Month 10–11</div>
+        <div class="tl-title">🔬 Deep Learning & Advanced AI</div>
+        <div class="tl-desc">Study CNNs, transformers, diffusion models. Read your first research paper. Experiment with reinforcement learning. Complete 10 advanced projects.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:var(--accent2)"></div>
+        <div class="tl-period" style="color:var(--accent2)">Month 12</div>
+        <div class="tl-title">🚀 Capstone & Portfolio Launch</div>
+        <div class="tl-desc">Build one big project solving a real problem. Create your public portfolio. Present to family or school. Share on GitHub. Key milestone: YOU are now an AI creator, not just a user.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CALLOUT -->
+  <div class="callout" style="text-align:center; margin-bottom:40px; font-size:15px; background:linear-gradient(135deg, rgba(124,111,255,0.12), rgba(255,111,216,0.08)); border-color:rgba(124,111,255,0.3);">
+    <div style="font-size:28px; margin-bottom:12px;">🌟</div>
+    <strong style="font-size:17px; font-family:'Syne',sans-serif;">Remember:</strong> The goal isn't to use 100 AI tools. The goal is to understand the <em>patterns</em> deeply enough that when new tools appear — and they will — you know exactly how they work and how to use them. <strong>Think like a builder, not a consumer.</strong>
+  </div>
+
+</div>
+
+<footer>
+  Built for the next generation of AI innovators · <span>Start today, build the future</span> 🚀
+</footer>
+
+</body>
+</html>
